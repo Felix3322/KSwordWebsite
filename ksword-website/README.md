@@ -60,7 +60,8 @@ python tools/preview-site.py --source-root <KSword-checkout>
 | `/pip`、`/pypi` | `https://pypi.org/project/ksword-mcp/` |
 | `/plugins` | `https://github.com/KSwordDEV/Plugins` |
 | `/mcp` | `https://github.com/KSwordDEV/MCP` |
-| `/qq` | QQ 群邀请链接，完整地址保存在 `qq/index.html` |
+| `/qq` | ARK 交流群（774070323），邀请链接见 `qq/index.html` |
+| `/qq-cskf` | CSKF 交流群（1127645130），邀请链接见 `qq-cskf/index.html` |
 | `/download`、`/releases` | `https://github.com/KSwordDEV/KSword/releases` |
 | `/issues` | `https://github.com/KSwordDEV/KSword/issues` |
 
