@@ -1,17 +1,94 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="KSword 支持 HVM / DMA 内存交叉比对、隐藏进程与线程检查、内核回调监控，以及 CE / x64dbg 的 R0 / R-1 调试。"/><title>Windows 系统分析工具 — KSword</title><link rel="icon" href="assets/ksword.ico"/><link rel="stylesheet" href="styles.css?v=20261014-qq"/></head><body>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>KSword 官网 | Windows 反 Rootkit（ARK）与系统分析工具</title>
+<meta name="description" content="KSword 是面向 Windows x64 的反 Rootkit（ARK）、内核调试与系统取证工具。查看进程和内核对象、分析内存与系统事件，下载 KSword 5.1 并查阅安装指南。"/>
+<link rel="icon" href="assets/ksword.ico"/>
+<link rel="stylesheet" href="styles.css?v=20261228-seo"/>
+<!-- seo:start -->
+<link rel="canonical" href="https://ksword.dev/"/>
+<link rel="alternate" hreflang="zh-CN" href="https://ksword.dev/"/>
+<link rel="alternate" hreflang="en" href="https://ksword.dev/en/"/>
+<link rel="alternate" hreflang="x-default" href="https://ksword.dev/"/>
+<meta property="og:site_name" content="KSword"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="zh_CN"/>
+<meta property="og:locale:alternate" content="en_US"/>
+<meta property="og:url" content="https://ksword.dev/"/>
+<meta property="og:title" content="KSword 官网 | Windows 反 Rootkit（ARK）与系统分析工具"/>
+<meta property="og:description" content="KSword 是面向 Windows x64 的反 Rootkit（ARK）、内核调试与系统取证工具。查看进程和内核对象、分析内存与系统事件，下载 KSword 5.1 并查阅安装指南。"/>
+<meta property="og:image" content="https://ksword.dev/assets/process-overview.png"/>
+<meta property="og:image:alt" content="KSword 进程详情"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://ksword.dev/#website",
+      "url": "https://ksword.dev/",
+      "name": "KSword",
+      "inLanguage": [
+        "zh-CN",
+        "en"
+      ],
+      "publisher": {
+        "@id": "https://ksword.dev/#organization"
+      },
+      "about": {
+        "@id": "https://ksword.dev/#software"
+      }
+    },
+    {
+      "@id": "https://ksword.dev/#organization",
+      "@type": "Organization",
+      "name": "KSword",
+      "alternateName": "KSwordDEV",
+      "url": "https://ksword.dev/",
+      "sameAs": [
+        "https://github.com/KSwordDEV"
+      ]
+    },
+    {
+      "@id": "https://ksword.dev/#software",
+      "@type": "SoftwareApplication",
+      "name": "KSword",
+      "url": "https://ksword.dev/",
+      "operatingSystem": "Windows x64",
+      "applicationCategory": "SecurityApplication",
+      "publisher": {
+        "@id": "https://ksword.dev/#organization"
+      },
+      "description": "KSword 是面向 Windows x64 的反 Rootkit（ARK）、内核调试与系统取证工具。查看进程和内核对象、分析内存与系统事件，下载 KSword 5.1 并查阅安装指南。",
+      "screenshot": "https://ksword.dev/assets/process-overview.png",
+      "softwareHelp": {
+        "@type": "WebPage",
+        "url": "https://ksword.dev/docs/"
+      },
+      "releaseNotes": "https://ksword.dev/changelog",
+      "license": "https://ksword.dev/docs/license"
+    }
+  ]
+}
+</script>
+<!-- seo:end -->
+</head>
+<body>
 <header class="site-header"><div class="wrap header-row">
-<a class="wordmark" href="index.html"><img src="assets/ksword.ico" width="25" height="25" alt=""/>KSword <span>5.1</span></a>
-<nav aria-label="主导航"><a href="index.html" aria-current="page">首页</a><a href="changelog.html">更新日志</a><a href="development.html">功能介绍</a><a href="hvm-topology.html">HVM 拓扑</a><a href="learn/index.html">文档</a><a href="en/index.html">English</a><a href="https://github.com/KSwordDEV/KSword" rel="noreferrer" target="_blank">GitHub</a></nav>
+<a class="wordmark" href="/"><img src="assets/ksword.ico" width="25" height="25" alt=""/>KSword <span>5.1</span></a>
+<nav aria-label="主导航"><a href="/" aria-current="page">首页</a><a href="/changelog">更新日志</a><a href="/development">功能介绍</a><a href="/hvm-topology">HVM 拓扑</a><a href="/learn/">文档</a><a href="/en/">English</a><a href="https://github.com/KSwordDEV/KSword" rel="noreferrer" target="_blank">GitHub</a></nav>
 <a class="header-qq" data-header-qq href="/qq/?lang=zh" target="_blank" rel="noreferrer">QQ 群</a>
-<form class="header-search" action="learn/index.html" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="搜索文档" placeholder="搜索文档…"/></form>
+<form class="header-search" action="/learn/" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="搜索文档" placeholder="搜索文档…"/></form>
 </div></header>
 <main>
-<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><p class="kicker">KSword 5.1 · Windows x64</p><h1>Windows 系统分析工具</h1><p class="lead">支持 HVM / DMA 级别的 cross-view，排查内存读取 Hook 和 EPT/SLAT 重定向。还有隐藏进程与线程检查、内核回调监控，以及 CE / x64dbg 的 R0 / R-1 调试。</p>
-<div class="actions"><a class="primary" href="https://github.com/KSwordDEV/KSword/releases/tag/mcp-preview-20261012" target="_blank" rel="noreferrer">下载预发行版</a><a href="docs/index.html">开始使用</a><a href="https://github.com/KSwordDEV/MCP" target="_blank" rel="noreferrer">接入 MCP</a></div>
+<section class="hero"><div class="wrap hero-grid"><div class="hero-copy"><h1><span class="kicker">KSword 5.1 · Windows x64</span> Windows 系统分析工具</h1><p class="lead">KSword 是面向 Windows 的反 Rootkit（ARK）、内核调试与系统取证工具。可检查隐藏进程和线程、监控内核回调，并通过 HVM 和 DMA 交叉比对内存读取结果。</p>
+<div class="actions"><a class="primary" href="https://github.com/KSwordDEV/KSword/releases/tag/mcp-preview-20261012" target="_blank" rel="noreferrer">下载预发行版</a><a href="/docs/">开始使用</a><a href="https://github.com/KSwordDEV/MCP" target="_blank" rel="noreferrer">接入 MCP</a></div>
 </div>
 <figure class="hero-visual"><a href="assets/process-overview.png" data-screenshot="process-overview" data-title="进程详情" data-caption="进程身份、资源占用与安全属性。" target="_blank" rel="noreferrer" aria-label="放大进程详情截图"><img src="assets/process-overview.png" width="1162" height="792" alt="进程详情 — 进程身份、资源占用与安全属性。" fetchpriority="high"/></a><figcaption><span>进程详情 · 身份、资源与安全属性</span><span>点击放大 · <a href="https://www.bilibili.com/video/BV1ndga6HEsP/" target="_blank" rel="noreferrer">视频演示</a></span></figcaption></figure></div></section>
-<section class="section technical-showcase" id="screenshots" aria-labelledby="showcase-title"><div class="wrap"><div class="section-head"><h2 id="showcase-title">进程与内核细节</h2><a href="development.html#kernel">内核工具 →</a></div>
+<section class="section technical-showcase" id="screenshots" aria-labelledby="showcase-title"><div class="wrap"><div class="section-head"><h2 id="showcase-title">进程与内核细节</h2><a href="/development#kernel">内核工具 →</a></div>
 <div class="showcase" data-showcase><div class="showcase-toolbar"><div class="showcase-filters" role="group" aria-label="截图分类"><button type="button" data-showcase-filter="all" aria-pressed="true">全部</button><button type="button" data-showcase-filter="process" aria-pressed="false">进程</button><button type="button" data-showcase-filter="memory" aria-pressed="false">内存与 PE</button><button type="button" data-showcase-filter="kernel" aria-pressed="false">内核</button></div><div class="showcase-navigation" role="group" aria-label="截图导航"><span data-showcase-count aria-live="polite">1 / 13</span><button type="button" data-showcase-prev aria-label="上一张截图">←</button><button type="button" data-showcase-next aria-label="下一张截图">→</button></div></div>
 <div class="showcase-tabs" role="tablist" aria-label="功能截图">
 <button id="tab-memory-disassembly" class="showcase-tab" type="button" role="tab" aria-selected="true" aria-controls="panel-memory-disassembly" tabindex="0" data-showcase-tab="memory-disassembly" data-showcase-group="memory"><img src="assets/memory-disassembly.jpg" width="1032" height="792" alt="" loading="lazy"/><span><strong>x64 反汇编</strong><small>x64 · Instructions</small></span></button>
@@ -42,23 +119,23 @@
 <figure class="showcase-panel" id="panel-kernel-symlinks" role="tabpanel" aria-labelledby="tab-kernel-symlinks" data-showcase-panel="kernel-symlinks" hidden><figcaption><div><h3>对象符号链接</h3><p>644 条链接的完整路径、目标对象、DOS 候选路径与查询状态。</p></div><a class="showcase-enlarge" href="assets/kernel-symlinks.jpg" data-screenshot="kernel-symlinks" data-title="对象符号链接" data-caption="644 条链接的完整路径、目标对象、DOS 候选路径与查询状态。" target="_blank" rel="noreferrer">放大查看 ↗</a></figcaption><a class="showcase-stage" data-tone="dark" href="assets/kernel-symlinks.jpg" data-screenshot="kernel-symlinks" data-title="对象符号链接" data-caption="644 条链接的完整路径、目标对象、DOS 候选路径与查询状态。" target="_blank" rel="noreferrer" aria-label="放大对象符号链接"><img src="assets/kernel-symlinks.jpg" width="2560" height="1400" alt="对象符号链接 — 644 条链接的完整路径、目标对象、DOS 候选路径与查询状态。" loading="lazy" decoding="async"/></a></figure>
 <figure class="showcase-panel" id="panel-kernel-atoms" role="tabpanel" aria-labelledby="tab-kernel-atoms" data-showcase-panel="kernel-atoms" hidden><figcaption><div><h3>原子表遍历</h3><p>1,206 个 Atom 的数值、十六进制编号、名称与来源。</p></div><a class="showcase-enlarge" href="assets/kernel-atoms.jpg" data-screenshot="kernel-atoms" data-title="原子表遍历" data-caption="1,206 个 Atom 的数值、十六进制编号、名称与来源。" target="_blank" rel="noreferrer">放大查看 ↗</a></figcaption><a class="showcase-stage" data-tone="dark" href="assets/kernel-atoms.jpg" data-screenshot="kernel-atoms" data-title="原子表遍历" data-caption="1,206 个 Atom 的数值、十六进制编号、名称与来源。" target="_blank" rel="noreferrer" aria-label="放大原子表遍历"><img src="assets/kernel-atoms.jpg" width="2560" height="1400" alt="原子表遍历 — 1,206 个 Atom 的数值、十六进制编号、名称与来源。" loading="lazy" decoding="async"/></a></figure>
 </div></div></section>
-<section class="section"><div class="wrap"><div class="section-head"><h2>常用功能</h2><a href="development.html">查看全部功能 →</a></div><div class="feature-grid">
-<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><a href="development.html#memory">HVM / DMA Cross-View</a></h3><p>普通读取、驱动读取、HVM 私有页表和 DDMA 读取逐页互比，多轮检查差异。HVM 用来排查读取函数被 Hook，DDMA 用来排查 CPU 侧的内存重定向。</p></article>
-<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><a href="development.html#reports">隐藏进程与线程</a></h3><p>把进程链表、CID 等来源放在一起核对，找出只在某个来源出现的进程、孤儿线程和异常入口。</p></article>
-<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4v6c0 4-8 8-8 8s-8-4-8-8V7z"/><path d="m8 12 3 3 5-6"/></svg><a href="development.html#kernel">内核回调与 Hook</a></h3><p>查进程、线程、注册表、Ob、Minifilter 等回调，也能看 SSDT、IDT、内核对象和函数指针，结合 PDB 定位到模块与符号。</p></article>
-<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5h7l2 2h9v13H3z"/><path d="M3 10h18"/></svg><a href="development.html#files">文件占用与磁盘</a></h3><p>区分句柄占用和映射占用，定位到底是哪个进程在用文件。另有 R0 文件操作、原始磁盘和文件系统分析。</p></article>
-<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="7" rx="1"/><path d="M12 10v5M4 18v-3h16v3M12 15v3"/><path d="M2 19h4M10 19h4M18 19h4"/></svg><a href="development.html#ui">网络与窗口检查</a></h3><p>核对 TCP/UDP 连接和所属进程，查端口占用、抓包。窗口检查同时支持 Win32 和 UIA 控件树。</p></article>
-<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17V7h18v10zM7 21h10M12 17v4"/><path d="m5 12 4-2 3 4 3-5 4 3"/></svg><a href="development.html#monitor">API 与 Syscall 跟踪</a></h3><p>看调用参数、返回值和调用栈，把 API、ETW 和 Syscall 记录对应到目标进程，支持筛选和导出。</p></article>
-<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg><a href="development.html#mcp">CLI / MCP</a></h3><p>让 AI 客户端直接读表格、切页面、操作控件，也能调用 CLI。重复查询、批量导出可以写成脚本。</p></article>
-<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><a href="development.html#hvm">EPT 与 R-1 调试</a></h3><p>支持 Intel VT-x / EPT、影子页和执行断点，CE / x64dbg 可以接同一套调试后端。AMD SVM / NPT 还在实验阶段。</p></article>
-<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-8z"/></svg><a href="development.html#light">Light 轻量版</a></h3><p>不依赖 Qt6，原生 Win32 界面，启动快。保留进程详情、跨页面跳转、快照比较和 JSON / TSV 导出。</p></article>
+<section class="section"><div class="wrap"><div class="section-head"><h2>常用功能</h2><a href="/development">查看全部功能 →</a></div><div class="feature-grid">
+<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 9h6v6H9zM9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg><a href="/development#memory">HVM / DMA Cross-View</a></h3><p>普通读取、驱动读取、HVM 私有页表和 DDMA 读取逐页互比，多轮检查差异。HVM 用来排查读取函数被 Hook，DDMA 用来排查 CPU 侧的内存重定向。</p></article>
+<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg><a href="/development#reports">隐藏进程与线程</a></h3><p>把进程链表、CID 等来源放在一起核对，找出只在某个来源出现的进程、孤儿线程和异常入口。</p></article>
+<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 8 4v6c0 4-8 8-8 8s-8-4-8-8V7z"/><path d="m8 12 3 3 5-6"/></svg><a href="/development#kernel">内核回调与 Hook</a></h3><p>查进程、线程、注册表、Ob、Minifilter 等回调，也能看 SSDT、IDT、内核对象和函数指针，结合 PDB 定位到模块与符号。</p></article>
+<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5h7l2 2h9v13H3z"/><path d="M3 10h18"/></svg><a href="/development#files">文件占用与磁盘</a></h3><p>区分句柄占用和映射占用，定位到底是哪个进程在用文件。另有 R0 文件操作、原始磁盘和文件系统分析。</p></article>
+<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="3" width="10" height="7" rx="1"/><path d="M12 10v5M4 18v-3h16v3M12 15v3"/><path d="M2 19h4M10 19h4M18 19h4"/></svg><a href="/development#ui">网络与窗口检查</a></h3><p>核对 TCP/UDP 连接和所属进程，查端口占用、抓包。窗口检查同时支持 Win32 和 UIA 控件树。</p></article>
+<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17V7h18v10zM7 21h10M12 17v4"/><path d="m5 12 4-2 3 4 3-5 4 3"/></svg><a href="/development#monitor">API 与 Syscall 跟踪</a></h3><p>看调用参数、返回值和调用栈，把 API、ETW 和 Syscall 记录对应到目标进程，支持筛选和导出。</p></article>
+<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 6-6 6 6 6M16 6l6 6-6 6M14 3l-4 18"/></svg><a href="/development#mcp">CLI / MCP</a></h3><p>让 AI 客户端直接读表格、切页面、操作控件，也能调用 CLI。重复查询、批量导出可以写成脚本。</p></article>
+<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5zM3 12l9 5 9-5M3 16l9 5 9-5"/></svg><a href="/development#hvm">EPT 与 R-1 调试</a></h3><p>支持 Intel VT-x / EPT、影子页和执行断点，CE / x64dbg 可以接同一套调试后端。AMD SVM / NPT 还在实验阶段。</p></article>
+<article class="feature-card"><h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m13 2-9 12h7l-1 8 10-13h-8z"/></svg><a href="/development#light">Light 轻量版</a></h3><p>不依赖 Qt6，原生 Win32 界面，启动快。保留进程详情、跨页面跳转、快照比较和 JSON / TSV 导出。</p></article>
 </div></div></section>
 <div class="wrap home-bottom">
-<section class="home-panel"><h2>近期更新</h2><span class="release-date">2026-10-13</span><ul class="update-list"><li>MCP 可以操作主程序页面，也能调用 CLI。</li><li>内存区域支持导出 dump，进程详情可以查看 PDB 结构字段。</li><li>更新了注册表和权限页面，Taskbar 可以搜索并直接跳转页面。</li></ul><div class="actions"><a href="changelog.html">更新日志</a><a href="https://github.com/KSwordDEV/KSword/releases" target="_blank" rel="noreferrer">全部下载</a></div>
+<section class="home-panel"><h2>近期更新</h2><span class="release-date">2026-10-13</span><ul class="update-list"><li>MCP 可以操作主程序页面，也能调用 CLI。</li><li>内存区域支持导出 dump，进程详情可以查看 PDB 结构字段。</li><li>更新了注册表和权限页面，Taskbar 可以搜索并直接跳转页面。</li></ul><div class="actions"><a href="/changelog">更新日志</a><a href="https://github.com/KSwordDEV/KSword/releases" target="_blank" rel="noreferrer">全部下载</a></div>
 <details class="git-timeline"><summary>开发动态</summary><div class="git-timeline-inner"><ol class="git-commit-list" data-git-timeline-list=""><li><a href="https://github.com/KSwordDEV/KSword/commit/a996d38d91c85a9d99744454880a58b7b223f7f7" target="_blank" rel="noreferrer"><code>a996d38</code><span>fix(ui): structure complex process reports with inline field details</span></a></li><li><a href="https://github.com/KSwordDEV/KSword/commit/0f882ef7b29f9bf69c40db6705777208acf80873" target="_blank" rel="noreferrer"><code>0f882ef</code><span>chore(mcp): prepare 0.1.1 trusted publisher release</span></a></li><li><a href="https://github.com/KSwordDEV/KSword/commit/12a69822ebceba2cf3b10ff766b61f67b9bb0ed3" target="_blank" rel="noreferrer"><code>12a6982</code><span>chore(memory): sign issue #216 completion record</span></a></li><li><a href="https://github.com/KSwordDEV/KSword/commit/844b893e9670a282f3c3d9e5479acae21a61b3c8" target="_blank" rel="noreferrer"><code>844b893</code><span>fix(ui): restore PEB workspace and stable detail projection identities</span></a></li></ol><p class="git-timeline-status" data-git-timeline-status=""></p><a class="git-history-link" href="https://github.com/KSwordDEV/KSword/commits/main/" target="_blank" rel="noreferrer">全部提交 →</a></div></details></section>
 <section class="home-panel"><h2>版本区别</h2><div class="edition-row"><strong>KSword</strong><p>Qt6 页面，美观且功能最完整。</p></div><div class="edition-row"><strong>Light</strong><p>原生 Win32 界面，绕过 Qt6 的兼容范围，秒开。</p></div><div class="edition-row"><strong>CLI / MCP</strong><p>命令行自动化，方便 AI 客户端接入。</p></div><p class="legal-note">KSword 社区源码可见许可证 v1.6</p></section>
 </div>
 </main>
-<footer><div class="wrap footer-row"><span>KSword · Windows x64</span><div class="footer-links"><a href="docs/contact.html">联系</a><a href="docs/credits.html">鸣谢</a><a href="docs/license.html">许可证</a><a href="https://github.com/KSwordDEV/KSword" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/wangwei-cm" target="_blank" rel="noreferrer">wangwei-cm</a><a href="https://github.com/Felix3322" target="_blank" rel="noreferrer">OB_BUFF</a></div></div></footer>
+<footer><div class="wrap footer-row"><span>KSword · Windows x64</span><div class="footer-links"><a href="/docs/contact">联系</a><a href="/docs/credits">鸣谢</a><a href="/docs/license">许可证</a><a href="https://github.com/KSwordDEV/KSword" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/wangwei-cm" target="_blank" rel="noreferrer">wangwei-cm</a><a href="https://github.com/Felix3322" target="_blank" rel="noreferrer">OB_BUFF</a></div></div></footer>
 <dialog class="image-viewer" aria-labelledby="image-viewer-title" data-image-viewer=""><div class="image-viewer-bar"><div><strong id="image-viewer-title"></strong><span data-image-count="" aria-live="polite"></span></div><div class="image-viewer-actions"><button type="button" data-image-prev="" aria-label="上一张截图">←</button><button type="button" data-image-next="" aria-label="下一张截图">→</button><button type="button" data-image-zoom="" aria-pressed="false">原始尺寸</button><a data-image-original="" target="_blank" rel="noreferrer">打开原图 ↗</a><button type="button" data-image-close="" aria-label="关闭图片查看器">×</button></div></div><div class="image-viewer-viewport" data-image-viewport="" tabindex="0"><img data-image-full="" alt=""/></div><p class="image-viewer-caption" data-image-caption=""></p></dialog>
-<script src="script.js?v=20261014-qq" defer></script></body></html>
+<script src="script.js?v=20261228-seo" defer></script></body></html>

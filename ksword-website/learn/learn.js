@@ -306,7 +306,7 @@
       noHeadings: '本文没有二级标题。',
       failTitle: '读取失败',
       failBody: '这篇文档直接从 GitHub 读取，目前没有取到内容。可以稍后重试，或用上方的 GitHub 链接打开原文。下方是请求地址和返回错误。',
-      hubTitle: 'KSword 文档',
+      hubTitle: 'KSword 文档中心',
       hubLead: '安装与驱动配置、CLI/MCP 接入，以及进程、内存、监控和 HVM 分析文档。插件开发、设计笔记和实验记录也在这里。',
       hubCount: '篇',
       hubSite: '官网页面',
@@ -319,7 +319,7 @@
       noHeadings: 'This article has no level-2 headings.',
       failTitle: 'Could not load',
       failBody: 'This article is fetched directly from GitHub and could not be loaded. Try again later, or open the original using the GitHub link above. The requested address and error are shown below.',
-      hubTitle: 'KSword documentation',
+      hubTitle: 'KSword Documentation',
       hubLead: 'Installation, driver configuration and CLI/MCP setup, plus process, memory, monitoring and HVM analysis. Also includes plugin development, design notes and experiment records.',
       hubCount: 'articles',
       hubSite: 'site pages',
@@ -580,12 +580,14 @@
   }
 
   function docUrl(path, lang) {
-    return '?doc=' + encodeURIComponent(path) + (lang === 'en' ? '&lang=en' : '');
+    return hubUrl(lang) + '?doc=' + encodeURIComponent(path);
   }
-  function hubUrl(lang) { return lang === 'en' ? '?lang=en' : './'; }
+  function hubUrl(lang) { return lang === 'en' ? '/en/learn/' : '/learn/'; }
 
   function siteUrl(relative) {
-    return lang === 'en' ? relative.replace(/^\.\.\//, '../en/') : relative;
+    // The catalog records source filenames. Link directly to the Pages URLs.
+    return relative.replace(/^\.\.\//, lang === 'en' ? '/en/' : '/')
+      .replace(/\/index\.html$/, '/').replace(/\.html$/, '');
   }
 
   /* ── 应用 ─────────────────────────────────────────── */
@@ -610,7 +612,16 @@
   };
   if (!el.body) { return; }
 
-  var lang = 'zh';
+  var lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
+  // Preserve saved ?lang=en links, including search terms, documents and anchors.
+  var legacy = new URL(location.href);
+  var requested = legacy.searchParams.get('lang');
+  if ((requested === 'en' || requested === 'zh') && requested !== lang) {
+    legacy.pathname = hubUrl(requested);
+    legacy.searchParams.delete('lang');
+    location.replace(legacy.href);
+    return;
+  }
   var currentPath = null;
   var tocLinks = {};
 
@@ -735,9 +746,6 @@
       var searchInput = searchForm.querySelector('[name="q"]');
       searchInput.placeholder = lang === 'en' ? 'Search docs…' : '搜索文档…';
       searchInput.setAttribute('aria-label', lang === 'en' ? 'Search documentation' : '搜索文档');
-      var languageInput = searchForm.querySelector('[name="lang"]');
-      if (!languageInput) { languageInput = document.createElement('input'); languageInput.type = 'hidden'; languageInput.name = 'lang'; searchForm.appendChild(languageInput); }
-      languageInput.value = lang;
     }
     var bar = document.querySelector('.learn-bar-title span');
     if (bar) { bar.textContent = '/ ' + t('docs'); }
@@ -894,13 +902,29 @@
 
   /* ── 文档中心首页 ─────────────────────────────────── */
 
+  // Use the primary host from the static page, even when reading on ark.
+  // Strip filter queries and fragments but keep each catalog article distinct.
+  var pageLinks = document.querySelectorAll('link[rel="canonical"], link[hreflang]');
+  function updatePageLinks(path) {
+    var other = lang === 'en' ? 'zh' : 'en';
+    document.querySelector('[data-language-link]').href = path ? docUrl(path, other) : hubUrl(other);
+    Array.prototype.forEach.call(pageLinks, function (link) {
+      var target = new URL(link.href);
+      target.search = path ? '?doc=' + encodeURIComponent(path) : '';
+      link.href = target.href;
+    });
+    document.querySelector('meta[property="og:url"]').content = document.querySelector('link[rel="canonical"]').href;
+    document.querySelector('meta[property="og:title"]').content = document.title;
+  }
+
   function showHub(replace) {
     currentPath = null;
     var url = hubUrl(lang);
     if (replace) { history.replaceState({ hub: true }, '', url); }
     else { history.pushState({ hub: true }, '', url); }
 
-    document.title = t('hubTitle') + ' — KSword';
+    document.title = t('hubTitle');
+    updatePageLinks(null);
     el.title.textContent = t('hubTitle');
     el.crumbGroup.textContent = '';
     el.crumbSep.style.display = 'none';
@@ -960,6 +984,7 @@
     el.crumbGroup.textContent = item ? item.group[lang] : t('docs');
     el.crumbDoc.textContent = el.title.textContent;
     document.title = el.title.textContent + ' — KSword ' + t('docs');
+    updatePageLinks(item ? path : null);
     markActive();
     buildPager(found ? found.index : -1);
     setMeta(path, null);
@@ -998,8 +1023,6 @@
 
   function readQuery() {
     var params = new URLSearchParams(window.location.search);
-    var l = params.get('lang');
-    if (l === 'en' || l === 'zh') { lang = l; }
     var q = params.get('doc');
     return q && /\.md$/i.test(q) ? q : null;
   }
@@ -1009,10 +1032,12 @@
   }
   Array.prototype.forEach.call(el.lang, function (b) {
     b.addEventListener('click', function () {
-      lang = b.getAttribute('data-learn-lang');
-      setChrome();
-      buildToc();
-      if (currentPath) { navigate(currentPath, null, true); } else { showHub(true); }
+      var next = b.getAttribute('data-learn-lang');
+      if (next === lang) return;
+      var url = new URL(currentPath ? docUrl(currentPath, next) : hubUrl(next), location.href);
+      if (el.filter && el.filter.value) url.searchParams.set('q', el.filter.value);
+      url.hash = location.hash;
+      location.replace(url.href);
     });
   });
   window.addEventListener('popstate', function () {

@@ -2,19 +2,35 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="以 Hyper-V 嵌套环境为例，看看 KSword 启动 HVM 后，目标 Windows 在哪里运行，VM-exit 由谁处理。" name="description"/>
-<title>Nested HVM 拓扑变化 — KSword</title>
-<link href="styles.css?v=20261014-qq" rel="stylesheet"/>
-<link href="en/hvm-topology.html" hreflang="en" rel="alternate"/>
-<link href="hvm.css?v=20261014-qq" rel="stylesheet"/>
-<link rel="icon" href="assets/ksword.ico"/></head>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>KSword 的嵌套虚拟化拓扑 | Hyper-V 与 HVM</title>
+<meta name="description" content="通过七步交互图解，了解在 Hyper-V 嵌套环境下启动 KSword HVM 前后，Windows 的运行位置和 VM-exit 的处理层如何变化。"/>
+<link href="styles.css?v=20261228-seo" rel="stylesheet"/>
+<link href="hvm.css?v=20261228-seo" rel="stylesheet"/>
+<link rel="icon" href="assets/ksword.ico"/>
+<!-- seo:start -->
+<link rel="canonical" href="https://ksword.dev/hvm-topology"/>
+<link rel="alternate" hreflang="zh-CN" href="https://ksword.dev/hvm-topology"/>
+<link rel="alternate" hreflang="en" href="https://ksword.dev/en/hvm-topology"/>
+<link rel="alternate" hreflang="x-default" href="https://ksword.dev/hvm-topology"/>
+<meta property="og:site_name" content="KSword"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="zh_CN"/>
+<meta property="og:locale:alternate" content="en_US"/>
+<meta property="og:url" content="https://ksword.dev/hvm-topology"/>
+<meta property="og:title" content="KSword 的嵌套虚拟化拓扑 | Hyper-V 与 HVM"/>
+<meta property="og:description" content="通过七步交互图解，了解在 Hyper-V 嵌套环境下启动 KSword HVM 前后，Windows 的运行位置和 VM-exit 的处理层如何变化。"/>
+<meta property="og:image" content="https://ksword.dev/assets/process-overview.png"/>
+<meta property="og:image:alt" content="KSword 进程详情"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<!-- seo:end -->
+</head>
 <body>
 <header class="site-header"><div class="wrap header-row">
-<a class="wordmark" href="index.html"><img src="assets/ksword.ico" width="25" height="25" alt=""/>KSword <span>5.1</span></a>
-<nav aria-label="主导航"><a href="index.html">首页</a><a href="changelog.html">更新日志</a><a href="development.html">功能介绍</a><a href="hvm-topology.html" aria-current="page">HVM 拓扑</a><a href="learn/index.html">文档</a><a href="en/hvm-topology.html">English</a><a href="https://github.com/KSwordDEV/KSword" rel="noreferrer" target="_blank">GitHub</a></nav>
+<a class="wordmark" href="/"><img src="assets/ksword.ico" width="25" height="25" alt=""/>KSword <span>5.1</span></a>
+<nav aria-label="主导航"><a href="/">首页</a><a href="/changelog">更新日志</a><a href="/development">功能介绍</a><a href="/hvm-topology" aria-current="page">HVM 拓扑</a><a href="/learn/">文档</a><a href="/en/hvm-topology">English</a><a href="https://github.com/KSwordDEV/KSword" rel="noreferrer" target="_blank">GitHub</a></nav>
 <a class="header-qq" data-header-qq href="/qq/?lang=zh" target="_blank" rel="noreferrer">QQ 群</a>
-<form class="header-search" action="learn/index.html" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="搜索文档" placeholder="搜索文档…"/></form>
+<form class="header-search" action="/learn/" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="搜索文档" placeholder="搜索文档…"/></form>
 </div></header>
 <main>
 <section class="page-hero"><div class="wrap"><h1>Nested HVM 拓扑</h1><p class="lead">以 Hyper-V 嵌套环境为例，看看 KSword 启动 HVM 后，目标 Windows 在哪里运行，VM-exit 由谁处理。</p></div></section>
@@ -106,9 +122,9 @@
 <article class="feature-card"><h3>客户系统</h3><p>启动常驻后，原来的 Windows 转到 L2 继续运行；内核与现有进程仍是同一套。</p></article>
 <article class="feature-card"><h3>KSword</h3><p>KSword 在 L1 处理目标 Windows 的 VM-exit。EPT 访问监控、分离视图和 R-1 操作依赖这一层。</p></article>
 </div></section>
-<section class="section"><div class="wrap"><div class="actions"><a href="learn/index.html?doc=docs%2F%E8%99%9A%E6%8B%9F%E5%8C%96%E8%83%BD%E5%8A%9B%E8%B7%AF%E7%BA%BF%E5%9B%BE.md">虚拟化文档</a><a href="development.html#hvm">HVM 功能</a></div></div></section>
+<section class="section"><div class="wrap"><div class="actions"><a href="/learn/?doc=docs%2F%E8%99%9A%E6%8B%9F%E5%8C%96%E8%83%BD%E5%8A%9B%E8%B7%AF%E7%BA%BF%E5%9B%BE.md">虚拟化文档</a><a href="/development#hvm">HVM 功能</a></div></div></section>
 </main>
-<footer><div class="wrap footer-row"><span>KSword · Windows x64</span><div class="footer-links"><a href="docs/contact.html">联系</a><a href="docs/credits.html">鸣谢</a><a href="docs/license.html">许可证</a><a href="https://github.com/KSwordDEV/KSword" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/wangwei-cm" target="_blank" rel="noreferrer">wangwei-cm</a><a href="https://github.com/Felix3322" target="_blank" rel="noreferrer">OB_BUFF</a></div></div></footer>
+<footer><div class="wrap footer-row"><span>KSword · Windows x64</span><div class="footer-links"><a href="/docs/contact">联系</a><a href="/docs/credits">鸣谢</a><a href="/docs/license">许可证</a><a href="https://github.com/KSwordDEV/KSword" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/wangwei-cm" target="_blank" rel="noreferrer">wangwei-cm</a><a href="https://github.com/Felix3322" target="_blank" rel="noreferrer">OB_BUFF</a></div></div></footer>
 
 <script>
 (function () {

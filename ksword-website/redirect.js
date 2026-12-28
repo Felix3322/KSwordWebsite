@@ -11,7 +11,7 @@
     document.documentElement.lang = 'en';
     document.querySelectorAll('[data-en]').forEach(node => { node.textContent = node.dataset.en; });
     document.title = page.dataset.titleEn + ' — KSword';
-    document.querySelector('[data-redirect-home]').href = '../en/index.html';
+    document.querySelector('[data-redirect-home]').href = '/en/';
   }
   const switchLanguage = document.querySelector('[data-redirect-language]');
   switchLanguage.href = english ? '?lang=zh' : '?lang=en';

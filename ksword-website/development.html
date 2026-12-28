@@ -1,17 +1,42 @@
 <!DOCTYPE html>
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="description" content="HVM / DMA 交叉比对、内核回调、内存编辑、EPT 调试，以及 Light、CLI 和 MCP。"/><title>功能介绍 — KSword</title><link rel="icon" href="assets/ksword.ico"/><link rel="stylesheet" href="styles.css?v=20261014-qq"/></head><body>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>KSword 功能介绍 | Windows 系统分析与取证</title>
+<meta name="description" content="了解 KSword 的进程检查、内存分析、事件监控和报告导出功能，比较 Qt6 完整版、Light 和命令行工具的适用场景。"/>
+<link rel="icon" href="assets/ksword.ico"/>
+<link rel="stylesheet" href="styles.css?v=20261228-seo"/>
+<!-- seo:start -->
+<link rel="canonical" href="https://ksword.dev/development"/>
+<link rel="alternate" hreflang="zh-CN" href="https://ksword.dev/development"/>
+<link rel="alternate" hreflang="en" href="https://ksword.dev/en/development"/>
+<link rel="alternate" hreflang="x-default" href="https://ksword.dev/development"/>
+<meta property="og:site_name" content="KSword"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="zh_CN"/>
+<meta property="og:locale:alternate" content="en_US"/>
+<meta property="og:url" content="https://ksword.dev/development"/>
+<meta property="og:title" content="KSword 功能介绍 | Windows 系统分析与取证"/>
+<meta property="og:description" content="了解 KSword 的进程检查、内存分析、事件监控和报告导出功能，比较 Qt6 完整版、Light 和命令行工具的适用场景。"/>
+<meta property="og:image" content="https://ksword.dev/assets/process-overview.png"/>
+<meta property="og:image:alt" content="KSword 进程详情"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<!-- seo:end -->
+</head>
+<body>
 <header class="site-header"><div class="wrap header-row">
-<a class="wordmark" href="index.html"><img src="assets/ksword.ico" width="25" height="25" alt=""/>KSword <span>5.1</span></a>
-<nav aria-label="主导航"><a href="index.html">首页</a><a href="changelog.html">更新日志</a><a href="development.html" aria-current="page">功能介绍</a><a href="hvm-topology.html">HVM 拓扑</a><a href="learn/index.html">文档</a><a href="en/development.html">English</a><a href="https://github.com/KSwordDEV/KSword" rel="noreferrer" target="_blank">GitHub</a></nav>
+<a class="wordmark" href="/"><img src="assets/ksword.ico" width="25" height="25" alt=""/>KSword <span>5.1</span></a>
+<nav aria-label="主导航"><a href="/">首页</a><a href="/changelog">更新日志</a><a href="/development" aria-current="page">功能介绍</a><a href="/hvm-topology">HVM 拓扑</a><a href="/learn/">文档</a><a href="/en/development">English</a><a href="https://github.com/KSwordDEV/KSword" rel="noreferrer" target="_blank">GitHub</a></nav>
 <a class="header-qq" data-header-qq href="/qq/?lang=zh" target="_blank" rel="noreferrer">QQ 群</a>
-<form class="header-search" action="learn/index.html" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="搜索文档" placeholder="搜索文档…"/></form>
+<form class="header-search" action="/learn/" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="搜索文档" placeholder="搜索文档…"/></form>
 </div></header>
 <main>
 <section class="page-hero"><div class="wrap"><h1>功能介绍</h1></div></section>
 <section class="section compact-section"><div class="wrap docs-layout">
 <aside class="side-index" aria-label="目录"><a href="#scope">版本与下载</a><a href="#mcp">CLI / MCP</a><a href="#reports">进程 Cross-View 与结构详情</a><a href="#registry-permissions">注册表编辑</a><a href="#cks">CKS 管理</a><a href="#memory">HVM / DMA Cross-View 与内存编辑</a><a href="#monitor">API、ETW 与 Syscall 跟踪</a><a href="#files">文件占用与磁盘分析</a><a href="#kernel">内核回调、Hook 与对象</a><a href="#hvm">EPT、影子页与 R-1</a><a href="#hvm-nested">嵌套虚拟化</a><a href="#hvm-disposition">R-1 内存工具</a><a href="#debugger">CE / x64dbg 与剪贴板保护</a><a href="#light">Light 轻量版</a><a href="#ui">窗口、网络与页面搜索</a><a href="#evidence">快照比较与导出</a><a href="#commits">项目资源</a></aside>
 <div class="document-content">
-<section id="scope"><h2>版本与下载</h2><p>完整版用 Qt6，界面和功能最完整。Light 用原生 Win32，绕过 Qt6 的兼容范围，启动更快。CLI 用于脚本和批量操作，MCP 让 AI 客户端直接接入主程序或 CLI。</p><div class="actions"><a href="https://github.com/KSwordDEV/KSword/releases" target="_blank" rel="noreferrer">下载</a><a href="learn/index.html">文档</a><a href="https://github.com/KSwordDEV/MCP" target="_blank" rel="noreferrer">MCP</a></div></section>
+<section id="scope"><h2>版本与下载</h2><p>完整版用 Qt6，界面和功能最完整。Light 用原生 Win32，绕过 Qt6 的兼容范围，启动更快。CLI 用于脚本和批量操作，MCP 让 AI 客户端直接接入主程序或 CLI。</p><div class="actions"><a href="https://github.com/KSwordDEV/KSword/releases" target="_blank" rel="noreferrer">下载</a><a href="/learn/">文档</a><a href="https://github.com/KSwordDEV/MCP" target="_blank" rel="noreferrer">MCP</a></div></section>
 <section id="mcp"><h2>CLI / MCP</h2><p>AI 客户端可以读取表格和控件、切换页面、执行操作，也能调用 KswordCLI。批量查询和导出可以写成脚本。“设置 → MCP”里可以启停服务、复制客户端配置和查看日志。修改类命令会要求确认。</p></section>
 <section id="reports"><h2>进程 Cross-View 与结构详情</h2><p>交叉核对进程链表、CID 和线程来源，找只在某个来源出现的对象、孤儿线程和异常入口。详情里可以查模块、句柄、令牌、PEB，以及 PDB 中的字段偏移、类型和位域。权限页还能比较令牌、组成员和 LSA 权限。</p></section>
 <section id="registry-permissions"><h2>注册表编辑</h2><p>可以同时开多个注册表标签，编辑键值、打开注册表文档。修改前先看差异，应用后读回结果；CLI 和 Light 也能做常用查询。</p></section>
@@ -28,8 +53,8 @@
 <section id="ui"><h2>窗口、网络与页面搜索</h2><p>窗口检查可以看 Win32 和 UIA 两棵控件树；网络页可以查连接、找端口占用和抓包。页面太多时，直接用标题栏搜索，或在 Taskbar 总览里按名称、路径跳转。</p></section>
 <section id="evidence"><h2>快照比较与导出</h2><p>表格可以保存快照，对照前后哪些行、哪些字段变了。报告里的搜索、复制和导出包含完整数据；内存编辑器也能保留读取快照，对比字节变化。</p></section>
 
-<section id="commits"><h2>项目资源</h2><div class="actions"><a href="https://github.com/KSwordDEV/KSword/releases" target="_blank" rel="noreferrer">下载</a><a href="learn/index.html">文档</a><a href="https://github.com/KSwordDEV/MCP" target="_blank" rel="noreferrer">MCP</a></div></section>
+<section id="commits"><h2>项目资源</h2><div class="actions"><a href="https://github.com/KSwordDEV/KSword/releases" target="_blank" rel="noreferrer">下载</a><a href="/learn/">文档</a><a href="https://github.com/KSwordDEV/MCP" target="_blank" rel="noreferrer">MCP</a></div></section>
 </div></div></section>
 </main>
-<footer><div class="wrap footer-row"><span>KSword · Windows x64</span><div class="footer-links"><a href="docs/contact.html">联系</a><a href="docs/credits.html">鸣谢</a><a href="docs/license.html">许可证</a><a href="https://github.com/KSwordDEV/KSword" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/wangwei-cm" target="_blank" rel="noreferrer">wangwei-cm</a><a href="https://github.com/Felix3322" target="_blank" rel="noreferrer">OB_BUFF</a></div></div></footer>
+<footer><div class="wrap footer-row"><span>KSword · Windows x64</span><div class="footer-links"><a href="/docs/contact">联系</a><a href="/docs/credits">鸣谢</a><a href="/docs/license">许可证</a><a href="https://github.com/KSwordDEV/KSword" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/wangwei-cm" target="_blank" rel="noreferrer">wangwei-cm</a><a href="https://github.com/Felix3322" target="_blank" rel="noreferrer">OB_BUFF</a></div></div></footer>
 </body></html>

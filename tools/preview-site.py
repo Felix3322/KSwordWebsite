@@ -20,6 +20,26 @@ def main():
     catalog = set(re.findall(r'''(?:\bp:\s*|"p":\s*)['"]([^'"]+)['"]''', script))
 
     class Handler(http.server.SimpleHTTPRequestHandler):
+        def translate_path(self, path):
+            target = Path(super().translate_path(path))
+            # Pages serves /development.html at /development.
+            if not target.suffix and not target.exists() and not urlsplit(path).path.endswith("/"):
+                page = target.with_suffix(".html")
+                if page.is_file():
+                    return str(page)
+            return str(target)
+
+        def send_error(self, code, message=None, explain=None):
+            if code != 404:
+                return super().send_error(code, message, explain)
+            body = (SITE / "404.html").read_bytes()
+            self.send_response(404)
+            self.send_header("Content-Type", "text/html; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            if self.command != "HEAD":
+                self.wfile.write(body)
+
         def do_GET(self):
             request_path = unquote(urlsplit(self.path).path)
             if source and request_path == "/learn/learn.js":

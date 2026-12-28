@@ -3,6 +3,7 @@ import path from 'node:path';
 import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { syncSeo } from './seo.mjs';
 
 const repo = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const site = path.join(repo, 'ksword-website');
@@ -19,16 +20,29 @@ function filesIn(dir) {
 const files = filesIn(site);
 const htmlFiles = files.filter(file => file.endsWith('.html'));
 const read = file => fs.readFileSync(file, 'utf8');
+const seoCount = syncSeo();
+const robots = read(path.join(site, 'robots.txt'));
+assert(/^User-agent:\s*\*\s*$/mi.test(robots) && !/^Disallow:\s*\//mi.test(robots), 'Check crawler access');
 for (const file of htmlFiles) {
     const html = read(file);
     const label = path.relative(site, file);
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
     assert(new Set(ids).size === ids.length, 'Duplicate IDs: ' + label);
-    for (const match of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+    if (!html.includes('noindex')) {
+        const count = regex => [...html.matchAll(regex)].length;
+        assert(count(/<h1\b/gi) === 1 && count(/<title>/gi) === 1, 'Expected one title and H1: ' + label);
+        assert(count(/<link\b[^>]*rel="canonical"/gi) === 1 && count(/<link\b[^>]*hreflang=/gi) === 3, 'Check canonical and alternates: ' + label);
+        for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) JSON.parse(m[1]);
+    }
+    for (const match of html.matchAll(/\b(?:href|src|action)="([^"]+)"/g)) {
         const href = match[1].replaceAll('&amp;', '&');
         if (/^(?:https?:|data:|mailto:|tel:|javascript:|\/\/)/i.test(href)) continue;
         const parsed = new URL(href, 'http://preview.local/' + label.replaceAll('\\', '/'));
-        const target = path.join(site, decodeURIComponent(parsed.pathname));
+        // Match Cloudflare Pages: /docs/ and /development resolve to distinct source files.
+        let target = path.join(site, decodeURIComponent(parsed.pathname));
+        if (parsed.pathname.endsWith('/')) target = path.join(target, 'index.html');
+        else if (!path.extname(target)) target += '.html';
+        assert(!href.split(/[?#]/)[0].endsWith('.html'), 'Use a clean Pages URL in ' + label + ': ' + href);
         assert(target.startsWith(site + path.sep) && fs.existsSync(target), `Broken local target in ${label}: ${href}`);
         if (parsed.hash && fs.existsSync(target) && target.endsWith('.html')) {
             const targetIds = [...read(target).matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
@@ -85,4 +99,4 @@ for (const lang of ['', 'en/']) {
 }
 assert(!catalog.includes('KSwordDEV/Website'), 'Stale website repository in catalog');
 if (errors.length) { console.error(errors.join('\n')); process.exitCode = 1; }
-else console.log(`PASS: ${htmlFiles.length} HTML pages, ${jsFiles.length} scripts, ${paths.length} document targets, anchors and bilingual guide sections${source ? ' against source checkout' : ''}.`);
+else console.log(`PASS: ${htmlFiles.length} HTML pages, ${seoCount} sitemap URLs, ${jsFiles.length} scripts, ${paths.length} document targets, anchors and bilingual guide sections${source ? ' against source checkout' : ''}.`);

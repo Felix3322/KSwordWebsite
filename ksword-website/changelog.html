@@ -1,20 +1,35 @@
 <!DOCTYPE html>
-
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="按日期查看功能变化。开发版条目对应已提交源码，下载包见各版本的 Release 附件。" name="description"/>
-<title>更新日志 — KSword</title>
-<link href="styles.css?v=20261014-qq" rel="stylesheet"/>
-<link href="en/changelog.html" hreflang="en" rel="alternate"/>
-<link rel="icon" href="assets/ksword.ico"/></head>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>KSword 更新日志与版本下载</title>
+<meta name="description" content="按日期查看 KSword 正式版和预发行版的功能变化、修复与下载链接，了解已发布安装包和开发版之间的区别。"/>
+<link href="styles.css?v=20261228-seo" rel="stylesheet"/>
+<link rel="icon" href="assets/ksword.ico"/>
+<!-- seo:start -->
+<link rel="canonical" href="https://ksword.dev/changelog"/>
+<link rel="alternate" hreflang="zh-CN" href="https://ksword.dev/changelog"/>
+<link rel="alternate" hreflang="en" href="https://ksword.dev/en/changelog"/>
+<link rel="alternate" hreflang="x-default" href="https://ksword.dev/changelog"/>
+<meta property="og:site_name" content="KSword"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="zh_CN"/>
+<meta property="og:locale:alternate" content="en_US"/>
+<meta property="og:url" content="https://ksword.dev/changelog"/>
+<meta property="og:title" content="KSword 更新日志与版本下载"/>
+<meta property="og:description" content="按日期查看 KSword 正式版和预发行版的功能变化、修复与下载链接，了解已发布安装包和开发版之间的区别。"/>
+<meta property="og:image" content="https://ksword.dev/assets/process-overview.png"/>
+<meta property="og:image:alt" content="KSword 进程详情"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<!-- seo:end -->
+</head>
 <body>
 <header class="site-header"><div class="wrap header-row">
-<a class="wordmark" href="index.html"><img src="assets/ksword.ico" width="25" height="25" alt=""/>KSword <span>5.1</span></a>
-<nav aria-label="主导航"><a href="index.html">首页</a><a href="changelog.html" aria-current="page">更新日志</a><a href="development.html">功能介绍</a><a href="hvm-topology.html">HVM 拓扑</a><a href="learn/index.html">文档</a><a href="en/changelog.html">English</a><a href="https://github.com/KSwordDEV/KSword" rel="noreferrer" target="_blank">GitHub</a></nav>
+<a class="wordmark" href="/"><img src="assets/ksword.ico" width="25" height="25" alt=""/>KSword <span>5.1</span></a>
+<nav aria-label="主导航"><a href="/">首页</a><a href="/changelog" aria-current="page">更新日志</a><a href="/development">功能介绍</a><a href="/hvm-topology">HVM 拓扑</a><a href="/learn/">文档</a><a href="/en/changelog">English</a><a href="https://github.com/KSwordDEV/KSword" rel="noreferrer" target="_blank">GitHub</a></nav>
 <a class="header-qq" data-header-qq href="/qq/?lang=zh" target="_blank" rel="noreferrer">QQ 群</a>
-<form class="header-search" action="learn/index.html" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="搜索文档" placeholder="搜索文档…"/></form>
+<form class="header-search" action="/learn/" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="搜索文档" placeholder="搜索文档…"/></form>
 </div></header>
 <main>
 <section class="page-hero compact"><div class="wrap"><p class="kicker">RELEASE HISTORY</p><h1>更新日志</h1><p class="lead">按日期查看功能变化。开发版条目对应已提交源码，下载包见各版本的 Release 附件。</p></div></section>
@@ -23,7 +38,7 @@
 <div class="release-history">
 <article class="release-entry" id="source-snapshot">
 <header class="release-entry-head"><div><p class="section-number">2026-10-13 / UPDATE</p><h2>源码更新</h2></div><strong class="release-badge">开发版</strong></header>
-<ul class="update-list"><li>MCP 可以读取主程序控件和表格、切换页面并执行操作；新增会话设置、操作日志、启动与 UAC 选项，以及 CLI/IOCTL 工具。</li><li>内存区域可通过 R3 或 R0 导出 dump。进程报告按字段分组，支持展开行内详情，PEB 工作区恢复使用。</li><li>补充注册表和对象权限操作；CLI、Light 复用同一套 R3 查询代码。Taskbar 支持搜索页面并逐层跳转。</li><li>参数区可以独立滚动，长任务显示进度。详情页按组阅读，复制与导出仍包含完整报告。</li><li>新增 CKS 管理与免重置研究页。免重置登记尚未验证，AMD 嵌套运行完整 L2 Windows 的验收也未完成。</li></ul><div class="release-links"><a href="development.html">功能介绍</a><a href="https://github.com/KSwordDEV/KSword/compare/e3be5c57...a996d38d91c85a9d99744454880a58b7b223f7f7" rel="noreferrer" target="_blank">Diff ↗</a></div></article>
+<ul class="update-list"><li>MCP 可以读取主程序控件和表格、切换页面并执行操作；新增会话设置、操作日志、启动与 UAC 选项，以及 CLI/IOCTL 工具。</li><li>内存区域可通过 R3 或 R0 导出 dump。进程报告按字段分组，支持展开行内详情，PEB 工作区恢复使用。</li><li>补充注册表和对象权限操作；CLI、Light 复用同一套 R3 查询代码。Taskbar 支持搜索页面并逐层跳转。</li><li>参数区可以独立滚动，长任务显示进度。详情页按组阅读，复制与导出仍包含完整报告。</li><li>新增 CKS 管理与免重置研究页。免重置登记尚未验证，AMD 嵌套运行完整 L2 Windows 的验收也未完成。</li></ul><div class="release-links"><a href="/development">功能介绍</a><a href="https://github.com/KSwordDEV/KSword/compare/e3be5c57...a996d38d91c85a9d99744454880a58b7b223f7f7" rel="noreferrer" target="_blank">Diff ↗</a></div></article>
 <article class="release-entry" id="release-ci-a722116d">
 <header class="release-entry-head"><div><p class="section-number">2026-10-13 / CI</p><h2>CI · a722116d</h2></div><strong class="release-badge">PRERELEASE</strong></header>
 <p>CI 自动打包的未签名预发行版，提供整包 7z、Setup ZIP 和各模块单独下载。包内列出每个模块的版本与源码来源。</p><div class="release-links"><a href="https://github.com/KSwordDEV/KSword/releases/tag/ci-build-a722116d-38438847419-1" rel="noreferrer" target="_blank">Release ↗</a><a href="https://github.com/KSwordDEV/KSword/actions/runs/38438847419" rel="noreferrer" target="_blank">CI ↗</a></div></article>
@@ -35,7 +50,7 @@
 <header class="release-entry-head"><div><p class="section-number">2026-10-05 / UPDATE</p><h2>源码更新</h2></div><strong class="release-badge">开发版</strong></header>
 
 <ul class="update-list"><li>内存编辑器支持 x86/x64 Intel 汇编、暂存修改、撤销/重做和字节差异。写入后重新读取目标内存，核对实际结果。</li><li>API Monitor 收录 641 项 API 定义，分别提供 x86/x64 Agent；主程序可跨位数注入，并显示 Hook 覆盖情况与异步 I/O 关联。修正 ETW 进程身份、事件布局和 Syscall 记录。</li><li>文件工具增加元数据修改与备份、签名摘要、全文件字符串搜索，以及从偏移跳到 Hex；R0 删除按阶段返回结果。</li><li>EX 回调注销前核对所选行身份，并调用对应公开 API；Minifilter 通过卸载所属过滤器移除。新增回调事件监控和 71 个内核知识专题。</li><li>CE/Titan 调试器共用后端，EPT/Shadow 执行路径按策略选择。补充剪贴板保护会话，以及 Light 的对象跳转与调查记录。</li><li>加入 Intel 嵌套虚拟化与页租约实现、AMD SVM/NPT 实验代码。ENFORCE 仍返回 UNIMPLEMENTED，AMD 运行完整 L2 系统尚未验收。</li><li>移除 OS build 上限，保留最低版本检查；各项功能仍按当前系统和驱动能力检查后开放。</li></ul>
-<div class="release-links"><a href="development.html">功能介绍</a><a href="https://github.com/KSwordDEV/KSword/commit/e3be5c5708829b6ff09471319a8ee6dcdf3ac20c" rel="noreferrer" target="_blank">源码快照 ↗</a></div>
+<div class="release-links"><a href="/development">功能介绍</a><a href="https://github.com/KSwordDEV/KSword/commit/e3be5c5708829b6ff09471319a8ee6dcdf3ac20c" rel="noreferrer" target="_blank">源码快照 ↗</a></div>
 </article>
 <article class="release-entry" id="release-14cf41b">
 <header class="release-entry-head"><div><p class="section-number">2026-08-28</p><h2>KswordARK 5.1.4.3</h2></div><strong class="release-badge">5.1.4.3</strong></header>
@@ -195,6 +210,6 @@
 
 </div></div></section>
 </main>
-<footer><div class="wrap footer-row"><span>KSword · Windows x64</span><div class="footer-links"><a href="docs/contact.html">联系</a><a href="docs/credits.html">鸣谢</a><a href="docs/license.html">许可证</a><a href="https://github.com/KSwordDEV/KSword" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/wangwei-cm" target="_blank" rel="noreferrer">wangwei-cm</a><a href="https://github.com/Felix3322" target="_blank" rel="noreferrer">OB_BUFF</a></div></div></footer>
+<footer><div class="wrap footer-row"><span>KSword · Windows x64</span><div class="footer-links"><a href="/docs/contact">联系</a><a href="/docs/credits">鸣谢</a><a href="/docs/license">许可证</a><a href="https://github.com/KSwordDEV/KSword" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/wangwei-cm" target="_blank" rel="noreferrer">wangwei-cm</a><a href="https://github.com/Felix3322" target="_blank" rel="noreferrer">OB_BUFF</a></div></div></footer>
 </body>
 </html>

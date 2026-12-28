@@ -2,18 +2,35 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="安装与驱动加载、CLI/MCP 接入、进程与内存分析、HVM 使用条件和故障排查。" name="description"/>
-<title>KSword 文档</title>
-<link href="../styles.css?v=20261014-qq" rel="stylesheet"/>
-<link href="learn.css?v=20261014-qq" rel="stylesheet"/>
-<link rel="icon" href="../assets/ksword.ico"/></head>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>KSword 文档中心</title>
+<meta name="description" content="查阅 KSword 安装与兼容性指南、系统分析文档、命令行与 MCP 参考、插件开发说明和常见问题。"/>
+<link href="/styles.css?v=20261228-seo" rel="stylesheet"/>
+<link href="/learn/learn.css?v=20261228-seo" rel="stylesheet"/>
+<link rel="icon" href="/assets/ksword.ico"/>
+<!-- seo:start -->
+<link rel="canonical" href="https://ksword.dev/learn/"/>
+<link rel="alternate" hreflang="zh-CN" href="https://ksword.dev/learn/"/>
+<link rel="alternate" hreflang="en" href="https://ksword.dev/en/learn/"/>
+<link rel="alternate" hreflang="x-default" href="https://ksword.dev/learn/"/>
+<meta property="og:site_name" content="KSword"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="zh_CN"/>
+<meta property="og:locale:alternate" content="en_US"/>
+<meta property="og:url" content="https://ksword.dev/learn/"/>
+<meta property="og:title" content="KSword 文档中心"/>
+<meta property="og:description" content="查阅 KSword 安装与兼容性指南、系统分析文档、命令行与 MCP 参考、插件开发说明和常见问题。"/>
+<meta property="og:image" content="https://ksword.dev/assets/process-overview.png"/>
+<meta property="og:image:alt" content="KSword 进程详情"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<!-- seo:end -->
+</head>
 <body>
 <header class="site-header"><div class="wrap header-row">
-<a class="wordmark" href="../index.html"><img src="../assets/ksword.ico" width="25" height="25" alt=""/>KSword <span>5.1</span></a>
-<nav aria-label="主导航"><a href="../index.html">首页</a><a href="../changelog.html">更新日志</a><a href="../development.html">功能介绍</a><a href="../hvm-topology.html">HVM 拓扑</a><a href="../learn/index.html" aria-current="page">文档</a><a href="index.html?lang=en">English</a><a href="https://github.com/KSwordDEV/KSword" rel="noreferrer" target="_blank">GitHub</a></nav>
+<a class="wordmark" href="/"><img src="/assets/ksword.ico" width="25" height="25" alt=""/>KSword <span>5.1</span></a>
+<nav aria-label="主导航"><a href="/">首页</a><a href="/changelog">更新日志</a><a href="/development">功能介绍</a><a href="/hvm-topology">HVM 拓扑</a><a href="/learn/" aria-current="page">文档</a><a data-language-link href="/en/learn/">English</a><a href="https://github.com/KSwordDEV/KSword" rel="noreferrer" target="_blank">GitHub</a></nav>
 <a class="header-qq" data-header-qq href="/qq/?lang=zh" target="_blank" rel="noreferrer">QQ 群</a>
-<form class="header-search" action="../learn/index.html" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="搜索文档" placeholder="搜索文档…"/></form>
+<form class="header-search" action="/learn/" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="搜索文档" placeholder="搜索文档…"/></form>
 </div></header>
 
 <div class="learn-bar"><div class="wrap learn-bar-row">
@@ -30,9 +47,9 @@
 <main>
 <div class="wrap">
 <nav aria-label="面包屑" class="learn-crumb">
-<a data-crumb-home="" href="../index.html">首页</a>
+<a data-crumb-home="" href="/">首页</a>
 <span class="sep">/</span>
-<a data-crumb-docs="" href="./">文档</a>
+<a data-crumb-docs="" href="/learn/">文档</a>
 <span class="learn-crumb-tail" data-crumb-sep="">
 <span class="sep">/</span>
 <span data-crumb-group=""></span>
@@ -52,10 +69,18 @@
 
 <article class="learn-article">
 <div class="learn-article-head">
-<h1 data-learn-title="">KSword 文档</h1>
+<h1 data-learn-title="">KSword 文档中心</h1>
 <div class="learn-meta" data-learn-meta=""></div>
 </div>
-<div class="learn-doc" data-learn-body=""></div>
+<div class="learn-doc" data-learn-body="">
+<p>从安装指南开始，了解系统要求、版本选择和常用工具。启用 JavaScript 后可在本页搜索和阅读完整文档。</p>
+<ul>
+<li><a href="/docs/">安装与开始使用</a></li>
+<li><a href="/development">功能介绍</a></li>
+<li><a href="/changelog">版本更新与下载</a></li>
+<li><a href="https://github.com/KSwordDEV/KSword/tree/main/docs">在 GitHub 上浏览文档</a></li>
+</ul>
+</div>
 <div class="learn-article-foot" data-learn-foot="">
 <div class="learn-pager" data-learn-pager=""></div>
 </div>
@@ -70,8 +95,8 @@
 </div>
 </main>
 
-<footer><div class="wrap footer-row"><span>KSword · Windows x64</span><div class="footer-links"><a href="../docs/contact.html">联系</a><a href="../docs/credits.html">鸣谢</a><a href="../docs/license.html">许可证</a><a href="https://github.com/KSwordDEV/KSword" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/wangwei-cm" target="_blank" rel="noreferrer">wangwei-cm</a><a href="https://github.com/Felix3322" target="_blank" rel="noreferrer">OB_BUFF</a></div></div></footer>
+<footer><div class="wrap footer-row"><span>KSword · Windows x64</span><div class="footer-links"><a href="/docs/contact">联系</a><a href="/docs/credits">鸣谢</a><a href="/docs/license">许可证</a><a href="https://github.com/KSwordDEV/KSword" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/wangwei-cm" target="_blank" rel="noreferrer">wangwei-cm</a><a href="https://github.com/Felix3322" target="_blank" rel="noreferrer">OB_BUFF</a></div></div></footer>
 
-<script src="learn.js?v=20261014-qq"></script>
+<script src="/learn/learn.js?v=20261228-seo"></script>
 </body>
 </html>

@@ -2,18 +2,34 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
-<meta content="Changes by date. Development entries describe committed source; downloadable packages are attached to each Release." name="description"/>
-<title>Changelog — KSword</title>
-<link href="../styles.css?v=20261014-qq" rel="stylesheet"/>
-<link href="../changelog.html" hreflang="zh-CN" rel="alternate"/>
-<link rel="icon" href="../assets/ksword.ico"/></head>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>KSword Changelog and Releases</title>
+<meta name="description" content="Browse KSword releases and prereleases by date. Find downloads, fixes and feature changes, and see how published builds differ from development snapshots."/>
+<link href="../styles.css?v=20261228-seo" rel="stylesheet"/>
+<link rel="icon" href="../assets/ksword.ico"/>
+<!-- seo:start -->
+<link rel="canonical" href="https://ksword.dev/en/changelog"/>
+<link rel="alternate" hreflang="zh-CN" href="https://ksword.dev/changelog"/>
+<link rel="alternate" hreflang="en" href="https://ksword.dev/en/changelog"/>
+<link rel="alternate" hreflang="x-default" href="https://ksword.dev/changelog"/>
+<meta property="og:site_name" content="KSword"/>
+<meta property="og:type" content="website"/>
+<meta property="og:locale" content="en_US"/>
+<meta property="og:locale:alternate" content="zh_CN"/>
+<meta property="og:url" content="https://ksword.dev/en/changelog"/>
+<meta property="og:title" content="KSword Changelog and Releases"/>
+<meta property="og:description" content="Browse KSword releases and prereleases by date. Find downloads, fixes and feature changes, and see how published builds differ from development snapshots."/>
+<meta property="og:image" content="https://ksword.dev/assets/process-overview.png"/>
+<meta property="og:image:alt" content="KSword process details"/>
+<meta name="twitter:card" content="summary_large_image"/>
+<!-- seo:end -->
+</head>
 <body>
 <header class="site-header"><div class="wrap header-row">
-<a class="wordmark" href="../en/index.html"><img src="../assets/ksword.ico" width="25" height="25" alt=""/>KSword <span>5.1</span></a>
-<nav aria-label="Main navigation"><a href="../en/index.html">Home</a><a href="../en/changelog.html" aria-current="page">Changelog</a><a href="../en/development.html">Features</a><a href="../en/hvm-topology.html">HVM topology</a><a href="../learn/index.html?lang=en">Docs</a><a href="../changelog.html">中文</a><a href="https://github.com/KSwordDEV/KSword" rel="noreferrer" target="_blank">GitHub</a></nav>
+<a class="wordmark" href="/en/"><img src="../assets/ksword.ico" width="25" height="25" alt=""/>KSword <span>5.1</span></a>
+<nav aria-label="Main navigation"><a href="/en/">Home</a><a href="/en/changelog" aria-current="page">Changelog</a><a href="/en/development">Features</a><a href="/en/hvm-topology">HVM topology</a><a href="/en/learn/">Docs</a><a href="/changelog">中文</a><a href="https://github.com/KSwordDEV/KSword" rel="noreferrer" target="_blank">GitHub</a></nav>
 <a class="header-qq" data-header-qq href="/qq/?lang=en" target="_blank" rel="noreferrer">QQ group</a>
-<form class="header-search" action="../learn/index.html" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="Search documentation" placeholder="Search docs…"/><input type="hidden" name="lang" value="en"/></form>
+<form class="header-search" action="/en/learn/" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="Search documentation" placeholder="Search docs…"/></form>
 </div></header>
 <main>
 <section class="page-hero compact"><div class="wrap"><p class="kicker">RELEASE HISTORY</p><h1>Changelog</h1><p class="lead">Changes by date. Development entries describe committed source; downloadable packages are attached to each Release.</p></div></section>
@@ -22,7 +38,7 @@
 <div class="release-history">
 <article class="release-entry" id="source-snapshot">
 <header class="release-entry-head"><div><p class="section-number">2026-10-13 / UPDATE</p><h2>Source updates</h2></div><strong class="release-badge">MAIN</strong></header>
-<ul class="update-list"><li>MCP can inspect GUI controls and tables, switch pages and run actions. Added session settings, activity logs, startup/UAC options and CLI/IOCTL tools.</li><li>Memory regions can be dumped through R3 or R0. Process reports group fields and expand details inline; the PEB workspace is available again.</li><li>Added registry and object-permission operations. CLI and Light now share R3 query code; Taskbar can search pages and navigate through their hierarchy.</li><li>Parameter areas scroll independently and long tasks show progress. Reports are grouped for reading, while copy and export retain the full report.</li><li>Added CKS management and reset-free enrollment research. Reset-free enrollment is unverified; full L2 Windows validation on AMD is also incomplete.</li></ul><div class="release-links"><a href="development.html">Features</a><a href="https://github.com/KSwordDEV/KSword/compare/e3be5c57...a996d38d91c85a9d99744454880a58b7b223f7f7" rel="noreferrer" target="_blank">Diff ↗</a></div></article>
+<ul class="update-list"><li>MCP can inspect GUI controls and tables, switch pages and run actions. Added session settings, activity logs, startup/UAC options and CLI/IOCTL tools.</li><li>Memory regions can be dumped through R3 or R0. Process reports group fields and expand details inline; the PEB workspace is available again.</li><li>Added registry and object-permission operations. CLI and Light now share R3 query code; Taskbar can search pages and navigate through their hierarchy.</li><li>Parameter areas scroll independently and long tasks show progress. Reports are grouped for reading, while copy and export retain the full report.</li><li>Added CKS management and reset-free enrollment research. Reset-free enrollment is unverified; full L2 Windows validation on AMD is also incomplete.</li></ul><div class="release-links"><a href="/en/development">Features</a><a href="https://github.com/KSwordDEV/KSword/compare/e3be5c57...a996d38d91c85a9d99744454880a58b7b223f7f7" rel="noreferrer" target="_blank">Diff ↗</a></div></article>
 <article class="release-entry" id="release-ci-a722116d">
 <header class="release-entry-head"><div><p class="section-number">2026-10-13 / CI</p><h2>CI · a722116d</h2></div><strong class="release-badge">PRERELEASE</strong></header>
 <p>An unsigned prerelease packaged by CI, with a complete 7z, Setup ZIP and separate module downloads. The package lists each module’s version and source revision.</p><div class="release-links"><a href="https://github.com/KSwordDEV/KSword/releases/tag/ci-build-a722116d-38438847419-1" rel="noreferrer" target="_blank">Release ↗</a><a href="https://github.com/KSwordDEV/KSword/actions/runs/38438847419" rel="noreferrer" target="_blank">CI ↗</a></div></article>
@@ -34,7 +50,7 @@
 <header class="release-entry-head"><div><p class="section-number">2026-10-05 / UPDATE</p><h2>Source updates</h2></div><strong class="release-badge">MAIN</strong></header>
 
 <ul class="update-list"><li>The memory editor supports x86/x64 Intel assembly, staged edits, undo/redo and byte differences. Writes are checked by reading the target memory again.</li><li>API Monitor has 641 API definitions and separate x86/x64 agents. The main program can inject across bitness and show hook coverage and async I/O correlation. Fixed ETW process identity, event layouts and syscall records.</li><li>File tools gained metadata editing and backup, signature summaries, full-file string search and Hex navigation by offset. R0 deletion reports each stage separately.</li><li>EX callback removal rechecks the selected row and calls the matching public API. Minifilters are removed by unloading their owning filter. Added callback monitoring and 71 kernel topics.</li><li>CE/Titan debuggers share a backend, with EPT/Shadow execution selected by policy. Added clipboard-protection sessions, object navigation and investigation records in Light.</li><li>Added Intel nesting and page leases, plus experimental AMD SVM/NPT code. ENFORCE still returns UNIMPLEMENTED; running a complete L2 OS on AMD has not been validated.</li><li>Removed the upper OS-build gate and retained the minimum-version check. Individual features still check the current system and driver capabilities.</li></ul>
-<div class="release-links"><a href="development.html">Features</a><a href="https://github.com/KSwordDEV/KSword/commit/e3be5c5708829b6ff09471319a8ee6dcdf3ac20c" rel="noreferrer" target="_blank">Source snapshot ↗</a></div>
+<div class="release-links"><a href="/en/development">Features</a><a href="https://github.com/KSwordDEV/KSword/commit/e3be5c5708829b6ff09471319a8ee6dcdf3ac20c" rel="noreferrer" target="_blank">Source snapshot ↗</a></div>
 </article>
 <article class="release-entry" id="release-14cf41b">
 <header class="release-entry-head"><div><p class="section-number">2026-08-28</p><h2>KswordARK 5.1.4.3</h2></div><strong class="release-badge">5.1.4.3</strong></header>
@@ -122,5 +138,5 @@
 
 </div></div></section>
 </main>
-<footer><div class="wrap footer-row"><span>KSword · Windows x64</span><div class="footer-links"><a href="../en/docs/contact.html">Contact</a><a href="../en/docs/credits.html">Credits</a><a href="../en/docs/license.html">License</a><a href="https://github.com/KSwordDEV/KSword" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/wangwei-cm" target="_blank" rel="noreferrer">wangwei-cm</a><a href="https://github.com/Felix3322" target="_blank" rel="noreferrer">OB_BUFF</a></div></div></footer>
+<footer><div class="wrap footer-row"><span>KSword · Windows x64</span><div class="footer-links"><a href="/en/docs/contact">Contact</a><a href="/en/docs/credits">Credits</a><a href="/en/docs/license">License</a><a href="https://github.com/KSwordDEV/KSword" target="_blank" rel="noreferrer">GitHub</a><a href="https://github.com/wangwei-cm" target="_blank" rel="noreferrer">wangwei-cm</a><a href="https://github.com/Felix3322" target="_blank" rel="noreferrer">OB_BUFF</a></div></div></footer>
 </body></html>

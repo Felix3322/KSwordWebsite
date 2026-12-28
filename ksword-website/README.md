@@ -10,7 +10,7 @@
 - `changelog.html` / `en/changelog.html`：正式与预发行 Release 历史。
 - `development.html` / `en/development.html`：简明功能介绍。
 - `hvm-topology.html` / `en/hvm-topology.html`：Nested HVM 拓扑变化演示（七步交互）。
-- `learn/`：文档中心。一套信息架构同时收编官网自有页面与主仓库 `docs/`；
+- `learn/`、`en/learn/`：中英文文档中心，共用 `learn/learn.js` 和 `learn/learn.css`。一套信息架构同时收编官网自有页面与主仓库 `docs/`；
   Markdown 直接读取 `KSwordDEV/KSword@main` 的文件内容；历史实验、设计和路线图仍需按原日期与证据范围解释。
   - `learn/index.html`：三栏外壳（目录树 / 正文 / 本文内容）与文档中心首页。
   - `learn/learn.js`：目录清单、markdown 解析器、路由；无外部依赖。
@@ -43,6 +43,23 @@ python tools/preview-site.py --source-root <KSword-checkout>
 检查器验证所有 HTML 的资源与锚点、JS 语法、双语指南章节、资源版本一致性及文档中心的源码目标。浏览器验收还需检查语言入口、筛选、三栏导航、Markdown 表格、七步 HVM 交互和窄屏。
 
 ## 内容与发布
+
+### 搜索与网址
+
+官网以 `https://ksword.dev/` 为首选地址。`ark.ksword.dev` 保留相同路径和站内导航，规范链接指向主域。`www.ksword.dev` 是独立导航页，不参与此站的重定向或站点地图。
+
+中英文页面按路径成对维护，默认语言指向中文。按 Cloudflare Pages 的规则，`docs/index.html` 链接到 `/docs/`，`development.html` 链接到 `/development`。旧文档链接 `/learn/?lang=en` 仍可用。目录中按需读取的 Markdown 保留 `?doc=`，不列入静态站点地图。短地址和 404 页保留 `noindex`，允许爬虫读取该标记。
+
+新增页面或改动标题、摘要时，编辑 HTML 中的 `title` 和 `meta name="description"`，在仓库根运行以下命令，再一并提交修改的网页和站点地图。
+
+```sh
+node tools/seo.mjs --write
+node tools/check-site.mjs
+```
+
+首条命令同步 HTML 中标记的 SEO 区块和 `sitemap.xml`，无需在部署时运行。第二条命令只检查，不写文件。发布后抽查两个域名的规范链接、`/robots.txt`、`/sitemap.xml` 和缺失页面的 HTTP 404 状态。
+
+### 版本同步
 
 新增/改变主程序能力时，同步中英文 HTML；JavaScript 不重写产品介绍。基线与资源版本在 `site-info.json` 维护。文档中心目录集中在 `learn/learn.js`，站内文档按选择的语言跳转。发布内容或共享样式更新时，同步 HTML 资源 URL 与英文脚本适配器的版本参数，防止缓存的旧脚本覆盖新正文。主仓库详细技术内容直接引用，减少重复维护。
 
