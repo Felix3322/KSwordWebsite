@@ -48,7 +48,7 @@ python tools/preview-site.py --source-root <KSword-checkout>
 
 官网以 `https://ksword.dev/` 为首选地址。`ark.ksword.dev` 保留相同路径和站内导航，规范链接指向主域。`www.ksword.dev` 是独立导航页，不参与此站的重定向或站点地图。
 
-中英文页面按路径成对维护，默认语言指向中文。按 Cloudflare Pages 的规则，`docs/index.html` 链接到 `/docs/`，`development.html` 链接到 `/development`。旧文档链接 `/learn/?lang=en` 仍可用。目录中按需读取的 Markdown 保留 `?doc=`，不列入静态站点地图。短地址和 404 页保留 `noindex`，允许爬虫读取该标记。
+中英文页面按路径成对维护，默认语言指向中文。按 Cloudflare Pages 的规则，`docs/index.html` 链接到 `/docs/`，`development.html` 链接到 `/development`。旧文档链接 `/learn/?lang=en` 仍可用。中英文阅读器使用相同的 Markdown 正文，因此每份目录文档共用一个 `/learn/?doc=…` 规范网址，不列入静态站点地图。短地址和 404 页保留 `noindex`，允许爬虫读取该标记。
 
 新增页面或改动标题、摘要时，编辑 HTML 中的 `title` 和 `meta name="description"`，在仓库根运行以下命令，再一并提交修改的网页和站点地图。
 

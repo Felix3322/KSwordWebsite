@@ -902,18 +902,22 @@
 
   /* ── 文档中心首页 ─────────────────────────────────── */
 
-  // Use the primary host from the static page, even when reading on ark.
-  // Strip filter queries and fragments but keep each catalog article distinct.
-  var pageLinks = document.querySelectorAll('link[rel="canonical"], link[hreflang]');
-  function updatePageLinks(path) {
+  // The hubs are translated, but both readers fetch the same Markdown file.
+  // Give each file one URL on the primary host without changing the reader UI.
+  var canonical = document.querySelector('link[rel="canonical"]');
+  var hubCanonical = canonical.href;
+  var defaultHub = document.querySelector('link[hreflang="x-default"]').href;
+  var alternates = document.querySelectorAll('link[hreflang]');
+  function updatePageLinks(item) {
+    var path = item && item.p;
     var other = lang === 'en' ? 'zh' : 'en';
     document.querySelector('[data-language-link]').href = path ? docUrl(path, other) : hubUrl(other);
-    Array.prototype.forEach.call(pageLinks, function (link) {
-      var target = new URL(link.href);
-      target.search = path ? '?doc=' + encodeURIComponent(path) : '';
-      link.href = target.href;
+    canonical.href = path ? defaultHub + '?doc=' + encodeURIComponent(path) : hubCanonical;
+    Array.prototype.forEach.call(alternates, function (link) {
+      if (path) link.remove();
+      else if (!link.isConnected) document.head.appendChild(link);
     });
-    document.querySelector('meta[property="og:url"]').content = document.querySelector('link[rel="canonical"]').href;
+    document.querySelector('meta[property="og:url"]').content = canonical.href;
     document.querySelector('meta[property="og:title"]').content = document.title;
   }
 
@@ -984,7 +988,7 @@
     el.crumbGroup.textContent = item ? item.group[lang] : t('docs');
     el.crumbDoc.textContent = el.title.textContent;
     document.title = el.title.textContent + ' — KSword ' + t('docs');
-    updatePageLinks(item ? path : null);
+    updatePageLinks(item);
     markActive();
     buildPager(found ? found.index : -1);
     setMeta(path, null);
